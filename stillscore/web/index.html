@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillscore Studio</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #151a22; --line: #252c38; --text: #e9edf2; --muted: #8b95a5;
+    --accent: #f2d6a2; --speech: #f2d6a2; --breath: #8fd3c1; --bell: #b7a6ff; --count: #ffb38a; --pause: #2b3341;
+    --bad: #ff8a80; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
+  header { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  .mark { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); position: relative; }
+  .mark::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--accent); }
+  header h1 { font-size: 16px; margin: 0; letter-spacing: .04em; font-weight: 600; }
+  header .tag { color: var(--muted); font-size: 13px; }
+  header .spacer { flex: 1; }
+  select, button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 12px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); color: #1a1408; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(380px, 1fr); gap: 0; height: calc(100vh - 57px); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } }
+  .editor { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 60vh; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  textarea { flex: 1; width: 100%; resize: none; border: 0; outline: none; padding: 18px 20px; background: var(--bg);
+    color: var(--text); font: 14px/1.65 var(--mono); tab-size: 2; }
+  .err { color: var(--bad); font-size: 13px; padding: 0 14px 10px; min-height: 1em; }
+  .side { overflow: auto; padding: 18px 22px 40px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 20px 0 10px; font-weight: 600; }
+  .summary { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .summary b { color: var(--text); font-weight: 600; }
+  .tl { position: relative; height: 74px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .tl .seg { position: absolute; top: 22px; height: 30px; border-radius: 3px; }
+  .tl .seg.speech { background: var(--speech); }
+  .tl .seg.pause { background: var(--pause); top: 35px; height: 4px; }
+  .tl .seg.breath { background: repeating-linear-gradient(90deg, var(--breath) 0 6px, transparent 6px 9px); opacity: .9; }
+  .tl .seg.count { background: repeating-linear-gradient(90deg, var(--count) 0 3px, transparent 3px 12px); }
+  .tl .seg.bell { background: var(--bell); width: 9px !important; height: 9px; top: 32px; border-radius: 50%; }
+  .tl .ch { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #4a5568; }
+  .tl .ch span { position: absolute; top: 3px; left: 5px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tl .ticks { position: absolute; bottom: 3px; left: 6px; right: 6px; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .warn { color: var(--count); font-size: 13px; margin-top: 8px; }
+  .progress { height: 6px; background: var(--panel); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  .progress div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .stage { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .result { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 600px) { .result { grid-template-columns: 1fr; } }
+  .result img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+  audio { width: 100%; margin: 6px 0 4px; }
+  .caption { min-height: 2.6em; font-size: 17px; color: var(--text); padding: 8px 0; }
+  .chapters { list-style: none; padding: 0; margin: 4px 0 0; }
+  .chapters li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .chapters li:hover { color: var(--accent); }
+  .chapters li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; }
+  .files a { color: var(--text); text-decoration: none; font: 12px var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  .files a:hover { border-color: var(--accent); }
+  .files a.zip { background: var(--accent); color: #1a1408; border-color: var(--accent); font-weight: 600; }
+  pre.manifest { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12px/1.5 var(--mono); max-height: 280px; overflow: auto; color: #c7cfdb; }
+  .hint { color: var(--muted); font-size: 13px; }
+  code { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"></div>
+  <h1>STILLSCORE STUDIO</h1>
+  <span class="tag">write a practice like sheet music · render it on your own computer</span>
+  <div class="spacer"></div>
+  <span class="tag" id="engine"></span>
+</header>
+<main>
+  <section class="editor">
+    <div class="bar">
+      <select id="examples"><option>Examples…</option></select>
+      <div style="flex:1"></div>
+      <button id="check">Check timing</button>
+      <button id="render" class="primary">Render pack</button>
+    </div>
+    <textarea id="score" spellcheck="false"></textarea>
+    <div class="err" id="err"></div>
+  </section>
+  <section class="side">
+    <h2>Timeline</h2>
+    <div class="summary" id="summary"><span class="hint">Press <b>Check timing</b> to see the session laid out.</span></div>
+    <div class="tl" id="tl" style="margin-top:10px"></div>
+    <div class="legend">
+      <span><i style="background:var(--speech)"></i>spoken</span>
+      <span><i style="background:var(--breath)"></i>breath pattern</span>
+      <span><i style="background:var(--bell);border-radius:50%"></i>bell</span>
+      <span><i style="background:var(--count)"></i>count</span>
+      <span><i style="background:var(--pause)"></i>silence</span>
+    </div>
+    <div class="warn" id="warn"></div>
+
+    <div id="progressBox" hidden>
+      <h2>Rendering</h2>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="stage" id="stage"></div>
+    </div>
+
+    <div id="out" hidden>
+      <h2>Your pack</h2>
+      <div class="result">
+        <img id="cover" alt="Cover art">
+        <div>
+          <div class="summary" id="packSummary"></div>
+          <audio id="audio" controls preload="metadata"></audio>
+          <div class="caption" id="caption"></div>
+          <ul class="chapters" id="chapters"></ul>
+        </div>
+      </div>
+      <h2>Files</h2>
+      <div class="files" id="files"></div>
+      <h2>manifest.json</h2>
+      <pre class="manifest" id="manifest"></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let examples = [];
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error || "Something went wrong"), { line: j.line });
+  return j;
+}
+
+function showError(e) {
+  $("err").textContent = e ? e.message : "";
+  if (e && e.line) {
+    const lines = $("score").value.split("\n");
+    const start = lines.slice(0, e.line - 1).join("\n").length + (e.line > 1 ? 1 : 0);
+    $("score").focus();
+    $("score").setSelectionRange(start, start + (lines[e.line - 1] || "").length);
+  }
+}
+
+function drawTimeline(data, actual) {
+  const total = data.duration_s, tl = $("tl");
+  tl.innerHTML = "";
+  for (const ev of data.events) {
+    const d = document.createElement("div");
+    d.className = "seg " + ev.type;
+    d.style.left = (100 * ev.start_s / total) + "%";
+    d.style.width = Math.max(0.3, 100 * (ev.end_s - ev.start_s) / total) + "%";
+    d.title = ev.type === "speech" ? ev.text : ev.type;
+    tl.appendChild(d);
+  }
+  for (const ch of data.chapters) {
+    const c = document.createElement("div");
+    c.className = "ch"; c.style.left = (100 * ch.start_s / total) + "%";
+    c.innerHTML = `<span>${esc(ch.title)}</span>`;
+    tl.appendChild(c);
+  }
+  const ticks = document.createElement("div");
+  ticks.className = "ticks";
+  ticks.innerHTML = [0, .25, .5, .75, 1].map((f) => `<span>${fmt(total * f)}</span>`).join("");
+  tl.appendChild(ticks);
+  $("summary").innerHTML = `<span><b>${esc(data.title)}</b></span><span>${esc(data.kind)}</span>` +
+    `<span>${actual ? "" : "about "}<b>${fmt(total)}</b></span><span>bed: ${esc(data.bed)}</span>` +
+    `<span>${data.chapters.length} chapters</span>`;
+  $("warn").textContent = (data.warnings || []).join(" · ");
+}
+
+async function check() {
+  showError(null);
+  try { drawTimeline(await api("/api/check", { text: $("score").value })); }
+  catch (e) { showError(e); }
+}
+
+async function render() {
+  showError(null);
+  $("render").disabled = true;
+  $("progressBox").hidden = false; $("out").hidden = true;
+  try {
+    await check();
+    const { job } = await api("/api/render", { text: $("score").value });
+    const labels = { voice: "Speaking", mix: "Mixing sound layers", master: "Mastering loudness", pack: "Writing the pack", done: "Done" };
+    const weights = { voice: [0, .6], mix: [.6, .85], master: [.85, .97], pack: [.97, 1], done: [1, 1] };
+    while (true) {
+      const j = await api("/api/jobs/" + job);
+      const [a, b] = weights[j.stage] || [0, 0];
+      $("bar").style.width = (100 * (a + (b - a) * (j.frac || 0))) + "%";
+      $("stage").textContent = j.state === "queued" ? "Waiting for the voice to load…" :
+        (labels[j.stage] || "Starting") + (j.detail ? ` · ${j.detail}` : "");
+      if (j.state === "done") { showPack(j); break; }
+      if (j.state === "error") throw new Error(j.error);
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  } catch (e) { showError(e); $("stage").textContent = ""; }
+  $("render").disabled = false;
+}
+
+function showPack(j) {
+  const m = j.manifest, base = `/packs/${encodeURIComponent(j.pack)}/`, bust = "?t=" + Date.now();
+  $("out").hidden = false;
+  $("cover").src = base + m.cover.path + bust;
+  const audio = $("audio");
+  audio.innerHTML = "";
+  audio.src = base + m.audio[0].path + bust;
+  const track = document.createElement("track");
+  track.kind = "captions"; track.srclang = m.captions[0].language; track.src = base + "captions.vtt" + bust; track.default = true;
+  audio.appendChild(track);
+  track.addEventListener("load", () => {
+    const t = audio.textTracks[0]; t.mode = "hidden";
+    t.oncuechange = () => { const c = t.activeCues[0]; $("caption").textContent = c ? c.text : ""; };
+  });
+  $("packSummary").innerHTML = `<span><b>${fmt(m.duration_ms / 1000)}</b></span>` +
+    `<span>voice ${m.loudness.speech_lufs} LUFS</span><span>peak ${m.loudness.true_peak_dbtp} dBTP</span>` +
+    `<span>${esc(m.voice.voices.join(", "))}</span>`;
+  $("chapters").innerHTML = m.chapters.map((c) => `<li data-t="${c.start_ms / 1000}">${esc(c.title)}<span>${fmt(c.start_ms / 1000)}</span></li>`).join("");
+  for (const li of $("chapters").children) li.onclick = () => { audio.currentTime = +li.dataset.t; audio.play(); };
+  const files = [m.audio[0].path, "captions.vtt", "captions.srt", "chapters.vtt", "cover.png", "waveform.json", "transcript.txt", "score.still", "manifest.json"];
+  $("files").innerHTML = `<a class="zip" href="/packs/${encodeURIComponent(j.pack)}.stillpack.zip" download>Download pack (.zip)</a>` +
+    files.map((f) => `<a href="${base}${f}" download>${f}</a>`).join("");
+  $("manifest").textContent = JSON.stringify({ ...m, timeline: `[${m.timeline.length} events]` }, null, 2);
+  drawTimeline({
+    title: m.title, kind: m.kind, bed: (m.sound.beds.map((b) => b.name).join(" → ") || "off"),
+    duration_s: m.duration_ms / 1000,
+    chapters: m.chapters.map((c) => ({ title: c.title, start_s: c.start_ms / 1000 })),
+    events: m.timeline.map((e) => ({ ...e, start_s: e.start_ms / 1000, end_s: e.end_ms / 1000 })),
+    warnings: m.warnings,
+  }, true);
+}
+
+async function init() {
+  examples = await api("/api/examples");
+  for (const [i, ex] of examples.entries()) $("examples").add(new Option(ex.name, i));
+  $("examples").onchange = (e) => { const ex = examples[e.target.value]; if (ex) { $("score").value = ex.text; check(); } };
+  const saved = localStorage.getItem("stillscore.score");
+  $("score").value = saved || (examples[0] && examples[0].text) || "";
+  $("score").addEventListener("input", () => localStorage.setItem("stillscore.score", $("score").value));
+  $("check").onclick = check;
+  $("render").onclick = render;
+  const info = await api("/api/info");
+  $("engine").textContent = info.engine === "preview" ? "preview voice (timing only)" : "voice: Kokoro, local";
+  check();
+}
+init();
+</script>
+</body>
+</html>
