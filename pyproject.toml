@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stillscore"
+version = "0.1.0"
+description = "Write a guided practice like sheet music. Render it into an app-ready audio pack with free local voices."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["meditation", "tts", "kokoro", "breathwork", "audio", "sleep", "guided-meditation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+]
+dependencies = [
+  "numpy>=1.24",
+  "soundfile>=0.12",
+  "pillow>=10.1",
+  "kokoro-onnx>=0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4"]
+
+[project.scripts]
+stillscore = "stillscore.cli:main"
+
+[tool.setuptools]
+packages = ["stillscore"]
+
+[tool.setuptools.package-data]
+stillscore = ["web/*.html", "pack-v1.schema.json"]
