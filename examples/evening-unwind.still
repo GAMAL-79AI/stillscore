@@ -1,0 +1,41 @@
+---
+title: Evening Unwind
+subtitle: Let the day settle
+kind: meditation
+author: Stillscore Examples
+voice: af_heart
+speed: 0.88
+bed: drone
+bed_level: -24
+tags: evening, calm, beginner
+description: A short meditation to close the day, with a soft drone that turns to rain.
+---
+
+// Lines that start with two slashes are notes to yourself. They are never spoken.
+
+# Arrive
+Welcome. Find a position you can rest in for the next few minutes.
+Let your hands be heavy, and let your eyes close, or rest softly on the floor.
+[pause 4s]
+[bell soft]
+
+# Settle the breath
+Take one slow breath in through the nose.
+And let it go, longer than it came in.
+[breath 4-6 x3 cues=first]
+Good. Let the breath return to its own pace.
+
+# Let the day go
+[bed rain]
+Think of one thing from today that is still asking for your attention.
+You don't need to solve it now.
+Picture setting it down on a shelf, where it will wait for you until tomorrow.
+[pause 12s]
+If another thought arrives, set it on the shelf too.
+[pause 20s]
+
+# Return
+Notice the sound around you, and the weight of your body.
+Bring a little movement back into your fingers and toes.
+When you're ready, open your eyes.
+[bell x2 every=5s]
