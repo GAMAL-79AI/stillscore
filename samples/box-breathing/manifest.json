@@ -1,0 +1,224 @@
+{
+  "format": "stillscore.pack",
+  "format_version": 1,
+  "id": "box-breathing",
+  "title": "Box Breathing",
+  "subtitle": "Four equal sides, two quiet minutes",
+  "kind": "breathwork",
+  "description": "A short guided box breathing session with an audible pacer.",
+  "author": "Stillscore Examples",
+  "language": "en-us",
+  "tags": [
+    "breathwork",
+    "focus",
+    "short"
+  ],
+  "duration_ms": 134139,
+  "created_at": "2026-12-15T17:44:34+00:00",
+  "audio": [
+    {
+      "path": "audio.mp3",
+      "bytes": 2900759,
+      "sha256": "31bffadc5492bddadd87606c78d5ead2477e2c0c77f32eb5e8eeadab8abbd8e3",
+      "mime": "audio/mpeg",
+      "codec": "mp3",
+      "bitrate_kbps": 160,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  ],
+  "loudness": {
+    "speech_lufs": -16.0,
+    "integrated_lufs": -18.2,
+    "true_peak_dbtp": -2.1,
+    "loudness_range_lu": 22.0,
+    "target_speech_lufs": -16.0,
+    "target_true_peak_dbtp": -1.5,
+    "method": "EBU R128, gated on speech, single linear gain with peak limiter"
+  },
+  "headphones_recommended": false,
+  "binaural": null,
+  "captions": [
+    {
+      "path": "captions.vtt",
+      "bytes": 855,
+      "sha256": "f6f2f400246d64b3e6d6b17e06803ba909b4103c70277f5117c5d7261adf0d59",
+      "format": "webvtt",
+      "language": "en"
+    },
+    {
+      "path": "captions.srt",
+      "bytes": 799,
+      "sha256": "1ec8709961ae5142b7ed6edbe368dca4812cb581b5486be7fb0441d11cde7ac2",
+      "format": "srt",
+      "language": "en"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Arrive",
+      "start_ms": 0,
+      "end_ms": 27976
+    },
+    {
+      "title": "Breathe",
+      "start_ms": 27976,
+      "end_ms": 107976
+    },
+    {
+      "title": "Return",
+      "start_ms": 107976,
+      "end_ms": 134139
+    }
+  ],
+  "chapters_file": {
+    "path": "chapters.vtt",
+    "bytes": 152,
+    "sha256": "d31ade0f3737cf732d3b5abcd5fd7304ea744d598cb0a2663b3f1928500abf29",
+    "format": "webvtt"
+  },
+  "cover": {
+    "path": "cover.png",
+    "bytes": 222923,
+    "sha256": "6319661723d5274afdb1b47aa046b4062f10a2702cb0ae034e01e424a78cf81b",
+    "mime": "image/png",
+    "width": 1400,
+    "height": 1400
+  },
+  "waveform": {
+    "path": "waveform.json",
+    "bytes": 7927,
+    "sha256": "c9543902cacfa4ff893da3c745ebd3cde1e93fcc82eb24006dbf14190ae02428",
+    "bins": 1000
+  },
+  "transcript": {
+    "path": "transcript.txt",
+    "bytes": 453,
+    "sha256": "2ead60c89680a536af11c22adac6757edefbceac2f3648f22533a77f1c456324"
+  },
+  "timeline": [
+    {
+      "type": "speech",
+      "start_ms": 2000,
+      "end_ms": 5329,
+      "text": "Sit tall, and let your shoulders drop away from your ears.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "speech",
+      "start_ms": 6029,
+      "end_ms": 8603,
+      "text": "Rest your hands wherever they feel easy.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "pause",
+      "start_ms": 8603,
+      "end_ms": 11603,
+      "seconds": 3.0
+    },
+    {
+      "type": "speech",
+      "start_ms": 11603,
+      "end_ms": 18330,
+      "text": "We'll breathe in four equal parts. In for four, hold for four, out for four, and rest for four.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "speech",
+      "start_ms": 19030,
+      "end_ms": 24376,
+      "text": "Follow the tone. It rises as you breathe in, and falls as you breathe out.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "bell",
+      "start_ms": 24976,
+      "end_ms": 27976,
+      "kind": "soft",
+      "strikes": 1
+    },
+    {
+      "type": "breath",
+      "start_ms": 27976,
+      "end_ms": 107976,
+      "pattern": "box",
+      "rounds": 5,
+      "phases": [
+        {
+          "phase": "in",
+          "seconds": 4
+        },
+        {
+          "phase": "hold",
+          "seconds": 4
+        },
+        {
+          "phase": "out",
+          "seconds": 4
+        },
+        {
+          "phase": "rest",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "type": "speech",
+      "start_ms": 107976,
+      "end_ms": 110221,
+      "text": "Let the breath go back to its own rhythm.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "pause",
+      "start_ms": 110221,
+      "end_ms": 118221,
+      "seconds": 8.0
+    },
+    {
+      "type": "speech",
+      "start_ms": 118221,
+      "end_ms": 121539,
+      "text": "Notice how you feel now, compared with when you began.",
+      "voice": "af_heart"
+    },
+    {
+      "type": "bell",
+      "start_ms": 122139,
+      "end_ms": 125139,
+      "kind": "bowl",
+      "strikes": 1
+    }
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "model": "Kokoro-82M v1.0 (ONNX)",
+    "model_license": "Apache-2.0",
+    "model_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "voices": [
+      "af_heart"
+    ]
+  },
+  "sound": {
+    "beds": [
+      {
+        "name": "pink",
+        "description": "pink noise, an even and warm hush",
+        "start_ms": 0,
+        "end_ms": 134139
+      }
+    ],
+    "note": "Beds, bells and breath tones are synthesised by Stillscore; no sample files are used."
+  },
+  "source": {
+    "path": "score.still",
+    "bytes": 733,
+    "sha256": "c085525aacf09faad5575d754c425813cffb3914a437cc19f1b2bf458c411e04"
+  },
+  "generator": {
+    "name": "stillscore",
+    "version": "0.1.0"
+  },
+  "warnings": []
+}
