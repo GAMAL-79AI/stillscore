@@ -4,6 +4,22 @@
 
 ![A Stillscore score on the left and the pack it renders on the right](docs/img/hero.png)
 
+## See it in action
+
+**Score to sound:** a `.still` score renders into a pack, then the session plays with captions in sync.
+
+
+
+https://github.com/user-attachments/assets/8b088fe0-d208-40b7-b373-36063149f6e2
+
+**Listen:** the opening of the Box Breathing sample, voiced locally with a free Kokoro voice.
+
+
+
+https://github.com/user-attachments/assets/193f2479-87f9-4755-ac30-1c3e95d93bbd
+
+
+
 Text-to-speech can already read a meditation script out loud. That's the easy
 10%. The rest is what makes a session feel finished: silences that are exactly
 as long as you meant, a breath pattern that holds for seven seconds every
